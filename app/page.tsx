@@ -1,16 +1,16 @@
-import { Box, Typography } from "@mui/material";
-import { Add_Combo, Combo_by_Card } from "@/lib/combo";
+import { Container, Typography } from "@mui/material";
+import HomeComboSearch from "@/components/home-combo-search";
 
-export default async function Home() {
-  const cards = ["Sol Ring", "Arcane Signet"];
-
-  await Add_Combo("Test combo inserted from the home page, cards", cards);
-  const combos = await Combo_by_Card(cards);
-
-  console.log("Combos containing the inserted cards:", combos);
-
+export default function Home() {
   return (
-    <Box sx={{ color: "primary.contrastText", p: 3 }}>
-    </Box>
+    <Container maxWidth="md" sx={{ py: 6 }}>
+      <Typography variant="h3" component="h1" gutterBottom>
+        MTG Infinite Combos
+      </Typography>
+      <Typography>
+        Browse approved combos or submit one for review.
+      </Typography>
+      <HomeComboSearch />
+    </Container>
   );
 }

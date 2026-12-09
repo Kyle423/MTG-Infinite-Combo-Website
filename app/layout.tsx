@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
+import { AppBar, Box, Toolbar, Typography } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
 import { ThemeContextProvider } from "@/context/themeContext";
 
@@ -14,6 +16,39 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <AppRouterCacheProvider>
           <ThemeContextProvider>
+            <AppBar component="header" position="static" color="secondary">
+              <Toolbar>
+                <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+                  MTG Infinite Combos
+                </Typography>
+                <Box
+                  component="nav"
+                  aria-label="Main navigation"
+                  sx={{ display: "flex", gap: 1 }}
+                >
+                  <Link
+                    href="/"
+                    style={{
+                      color: "inherit",
+                      padding: "8px 12px",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Home
+                  </Link>
+                  <Link
+                    href="/submit"
+                    style={{
+                      color: "inherit",
+                      padding: "8px 12px",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Submit
+                  </Link>
+                </Box>
+              </Toolbar>
+            </AppBar>
             {children}
           </ThemeContextProvider>
         </AppRouterCacheProvider>
